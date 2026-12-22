@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import windows from "../../assets/arisu/windows.png";
+import toolbar from "../../assets/arisu/toolbar.png";
 import Film from "../../components/Film.astro";
 import Part from "../../components/Part.astro";
 import Project from "../../layouts/Project.astro";
@@ -18,14 +18,14 @@ import Project from "../../layouts/Project.astro";
 	]}
 	next={{ name: "tracer", href: "/projects/tracer" }}
 >
-	<Film slot="hero" name="arisu" label="Drawing shapes in Arisu and filling them in with the brush" width={1440} height={810} />
+	<Film slot="hero" name="arisu" label="Painting a moonlit bay in Arisu" width={1440} height={864} />
 
 	<Part title="What it is">
 		<p>
 			Think MS Paint: a brush, a pencil, an eraser, shapes, a selection box, a color picker. I made it
 			for a graduate graphics class at Cal Poly in the fall of 2025.
 		</p>
-		<Image src={windows} alt="Arisu on Windows 11" widths={[640, 1100]} sizes="(max-width: 800px) 90vw, 60vw" />
+		<Image src={toolbar} alt="Arisu's toolbar: clipboard, image, tools, brushes, shapes and colors" widths={[800, 1600, 2160]} sizes="(max-width: 800px) 90vw, 60vw" />
 	</Part>
 
 	<Part title="From scratch">

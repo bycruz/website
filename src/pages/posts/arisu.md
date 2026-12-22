@@ -1,9 +1,9 @@
 ---
-title: "🖌️ Painting from scratch: Arisu"
+title: "Painting from scratch: Arisu"
 desc: "How I wrote a paint program entirely from scratch in LuaJIT (basically C)"
 published: 2025-12-06
 layout: "../../layouts/Post.astro"
-preview: "/posts/arisu/v0.4.0.avif"
+preview: "/posts/arisu/painting.avif"
 tags: ["Lua", "C", "OpenGL", "Linux", "Windows", "Systems"]
 ---
 
@@ -24,9 +24,9 @@ I mention all of those GUI toolkits because I made the decision to implement thi
 
 ## Show, don't tell
 
-[![v4](/posts/arisu/v0.4.0.avif)](https://github.com/bycruz/arisu)
+<video src="/video/arisu.mp4" poster="/video/arisu.jpg" width="1440" height="864" controls muted loop playsinline preload="metadata"></video>
 
-> This is a screenshot of Arisu 0.4.0, running on Windows 11. Pretty much every feature you see there that isn't grayed out is implemented and usable.
+> Arisu 0.5.0 on Linux. Pretty much every feature you see there that isn't grayed out is implemented and usable.
 
 - Basic brush, pencil, eraser are implemented.
 - Color picker

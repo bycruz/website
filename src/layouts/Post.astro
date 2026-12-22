@@ -22,6 +22,7 @@ const published = new Date(frontmatter.published).toLocaleDateString("en-US", {
 			<h1>{frontmatter.title}</h1>
 			<p>{frontmatter.desc}</p>
 		</header>
+		{frontmatter.preview && <img src={frontmatter.preview} alt="" />}
 		<div class="body">
 			<aside>
 				<p>{published}<br />{minutesToRead} minutes</p>
@@ -36,7 +37,7 @@ const published = new Date(frontmatter.published).toLocaleDateString("en-US", {
 
 <style>
 	header {
-		padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+		padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3rem);
 	}
 	h1 {
 		font-size: clamp(2.6rem, 7.5vw, 6.5rem);
@@ -53,10 +54,16 @@ const published = new Date(frontmatter.published).toLocaleDateString("en-US", {
 	}
 	.body {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 0.35fr);
+		grid-template-columns: minmax(0, 13rem) minmax(0, 44rem);
+		justify-content: space-between;
 		gap: 2rem clamp(2rem, 5vw, 5rem);
 		padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 6rem;
-		border-top: 1px solid var(--line);
+	}
+	article > img {
+		display: block;
+		width: calc(100% - 2 * var(--gutter));
+		height: auto;
+		margin: 0 var(--gutter);
 	}
 	aside {
 		align-self: start;

@@ -1,40 +1,65 @@
-@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/jetbrains-mono";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-body {
-	font-family: "Inter", system-ui, sans-serif;
+:root {
+	color-scheme: light;
+	--page: #fbfaf7;
+	--ink: #15161c;
+	--soft: #5d606c;
+	--line: #15161c22;
+	--gutter: clamp(1.25rem, 5vw, 5rem);
+	--mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+:root.dark {
+	color-scheme: dark;
+	--page: #0d0e13;
+	--ink: #f0f0ee;
+	--soft: #9a9dab;
+	--line: #ffffff24;
 }
 
-/* Subtle scrollbar styles */
-::-webkit-scrollbar {
-	width: 10px;
-	height: 10px;
-}
-
-::-webkit-scrollbar-track {
-	background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-	background: rgba(100, 116, 139, 0.35);
-	border-radius: 999px;
-	border: 2px solid transparent;
-	background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: rgba(100, 116, 139, 0.5);
-	background-clip: padding-box;
-}
-
-/* Firefox scrollbar styles */
 * {
-	scrollbar-width: thin;
-	scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+	box-sizing: border-box;
+	margin: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+body {
+	background: var(--page);
+	color: var(--ink);
+	font: 400 1.125rem / 1.55 "Instrument Sans Variable", system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 0.07em;
+}
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+h1,
+h2,
+h3 {
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 }
 
-/* Keep utility for compatibility, but remove glow effect */
-.accent-glow {
-	box-shadow: none;
+.page {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: clamp(3rem, 8vw, 6rem) var(--gutter) 6rem;
+}
+.page h1 {
+	font-size: clamp(2.4rem, 6vw, 3.6rem);
 }

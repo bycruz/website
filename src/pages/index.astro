@@ -1,249 +1,443 @@
 ---
-import { Icon } from "astro-icon/components";
-import Layout from "../layouts/Layout.astro";
-import Tag from "../components/Tag.astro";
-import { linkedin, x, github, email } from "../data/info";
+import { Image } from "astro:assets";
+import desktop from "../assets/beat-desktop.png";
+import phone from "../assets/beat-phone.png";
+import BeatMark from "../components/BeatMark.astro";
+import LdeStone from "../components/LdeStone.astro";
+import { earlier } from "../data/earlier";
 import { getAllPosts } from "../data/posts";
-import { getAllProjects } from "../data/projects";
+import Layout from "../layouts/Layout.astro";
 
 const posts = await getAllPosts();
-posts.sort(
-	(a, b) => new Date(b.published).getTime() - new Date(a.published).getTime(),
-);
-const recentPosts = posts.slice(0, 3);
-
-const projects = await getAllProjects();
-projects.sort((a, b) => {
-	const aOngoing = a.status === "Ongoing" ? 1 : 0;
-	const bOngoing = b.status === "Ongoing" ? 1 : 0;
-
-	if (aOngoing !== bOngoing) {
-		return bOngoing - aOngoing;
-	}
-
-	const aStars = a.stars ?? 0;
-	const bStars = b.stars ?? 0;
-
-	if (aStars !== bStars) {
-		return bStars - aStars;
-	}
-
-	return a.order - b.order;
-});
-const featuredProjects = projects.slice(0, 3);
+posts.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime());
 ---
 
 <Layout>
-	<!-- Hero -->
-	<section class="py-20 lg:py-28">
-		<div class="flex flex-col lg:flex-row lg:items-center gap-12">
-			<div class="flex-1">
-				<p
-					class="text-gray-600 dark:text-gray-400 font-medium text-sm uppercase tracking-wide mb-3"
-				>
-					Software Engineer
+	<section class="intro">
+		<h1>David Cruz</h1>
+		<p>
+			I made <a href="#beat">beat</a>, a music player. It's written in Lua, so I made
+			<a href="#lde">lde</a> to build it and <a href="#lye">lye</a> to check it.
+		</p>
+	</section>
+
+	<div id="projects">
+		<section class="beat" id="beat">
+			<div class="staff" aria-hidden="true"><i></i><i></i><i></i></div>
+			<div class="words">
+				<h2><BeatMark />beat</h2>
+				<p class="line">Play the music you own.</p>
+				<p>
+					A small, fast player for the files on your disk. Linux, macOS, Windows and Android, in one
+					executable with no browser inside.
 				</p>
-				<h1
-					class="text-4xl lg:text-5xl font-semibold leading-tight mb-4"
-				>
-					Hi, I'm <span class="text-gray-900 dark:text-gray-100"
-						>David Cruz</span
-					>
-				</h1>
-				<p
-					class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed max-w-xl mb-8"
-				>
-					I write foundational software and create ecosystems from the
-					ground up.
-				</p>
-				<div class="flex flex-wrap gap-3 mb-8">
-					<a
-						href="/projects"
-						class="bg-gray-900 hover:bg-black dark:bg-gray-100 dark:hover:bg-white text-white dark:text-black px-5 py-2.5 rounded-lg font-semibold transition-colors duration-200"
-					>
-						View Projects
-					</a>
-					<a
-						href={`mailto:${email}`}
-						class="border border-black/20 dark:border-white/20 hover:border-black/40 dark:hover:border-white/40 px-5 py-2.5 rounded-lg font-semibold transition-colors duration-200"
-					>
-						Get in Touch
-					</a>
-				</div>
-				<div class="flex items-center gap-1">
-					<a
-						href={x}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="hover:text-black dark:hover:text-white p-2 transition-colors text-gray-600 dark:text-gray-400"
-						aria-label="𝕏"
-					>
-						<span class="text-xl font-bold">𝕏</span>
-					</a>
-					<a
-						href={linkedin}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="hover:text-black dark:hover:text-white p-2 transition-colors text-gray-600 dark:text-gray-400"
-						aria-label="LinkedIn"
-					>
-						<Icon name="mdi:linkedin" size="22" />
-					</a>
-					<a
-						href={github}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="hover:text-black dark:hover:text-white p-2 transition-colors text-gray-600 dark:text-gray-400"
-						aria-label="GitHub"
-					>
-						<Icon name="mdi:github" size="22" />
-					</a>
-					<a
-						href={`mailto:${email}`}
-						class="hover:text-black dark:hover:text-white p-2 transition-colors text-gray-600 dark:text-gray-400"
-						aria-label="Email"
-					>
-						<Icon name="mdi:email" size="22" />
-					</a>
+				<div class="links">
+					<a class="go" href="https://beat.bycruz.dev">Get beat</a>
+					<a href="https://github.com/beat-player/beat">Source</a>
 				</div>
 			</div>
+			<div class="screens">
+				<Image src={desktop} alt="beat's home screen: a wall of album covers, dark with a lime accent" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 120vw, 70vw" loading="eager" />
+				<Image class="phone" src={phone} alt="The same screen on a phone" widths={[240, 420]} sizes="220px" loading="eager" />
+			</div>
+		</section>
+
+		<section class="lde" id="lde">
+			<LdeStone />
+			<div class="moon" aria-hidden="true"></div>
+			<div class="words">
+				<h2>lde</h2>
+				<p class="line">Everything Lua needs, in one tool.</p>
+				<p>
+					Packages, a LuaJIT runtime, a test runner, and a compiler that turns a program into one file
+					you can send to someone.
+				</p>
+				<div class="links">
+					<a class="go" href="https://lde.sh">lde.sh</a>
+					<a href="https://github.com/lde-org/lde">Source</a>
+				</div>
+			</div>
+			<pre aria-label="Compiling a program with lde"><b>$</b> lde new hello && cd hello
+<b>$</b> lde run
+<i>Hello, world!</i>
+<b>$</b> lde compile
+<b>$</b> du -h hello
+<i>652K    hello</i></pre>
+		</section>
+
+		<section class="lye" id="lye">
+			<div class="orb" aria-hidden="true"></div>
+			<div class="words">
+				<h2>
+					<img class="light" src="/lye-light.svg" alt="lye" width="350" height="270" />
+					<img class="dark" src="/lye-dark.svg" alt="lye" width="350" height="270" />
+				</h2>
+				<p class="line">Finds the bug before you run it.</p>
+				<p>
+					A type checker and language server for LuaJIT. It works types out from your code, and reads
+					your C declarations too.
+				</p>
+				<div class="links">
+					<a class="go" href="https://github.com/lde-org/lye">Get lye</a>
+					<a href="https://marketplace.visualstudio.com/items?itemName=lde-org.lye">For VS Code</a>
+				</div>
+			</div>
+			<pre aria-label="Two errors lye finds"><s>---@field</s> age <u>integer?</u>
+
+<b>local function</b> describe(user)
+	<b>return</b> user.name .. " is " .. <mark>user.age</mark>
+<em>`user.age` is possibly nil</em>
+<b>end</b>
+
+ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
+
+<b>local</b> v = ffi.new("Vec")
+<mark>v.z</mark> = 1
+<em>no field `z` on `Vec`</em></pre>
+		</section>
+	</div>
+
+	<section class="rest">
+		<div>
+			<h2>Before these</h2>
+			<ul>
+				{
+					earlier.map((project) => (
+						<li>
+							<a href={project.link}>{project.name}</a>
+							<span>{project.desc}</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div>
+			<h2>Posts</h2>
+			<ul>
+				{
+					posts.slice(0, 4).map((post) => (
+						<li>
+							<a href={post.link}>{post.title}</a>
+							<span>{post.desc}</span>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
-
-	<hr class="border-indigo-500/10" />
-
-	<!-- Featured Projects -->
-	<section class="py-16">
-		<div class="flex items-center justify-between mb-8">
-			<h2 class="text-2xl font-bold">Featured Projects</h2>
-			<a
-				href="/projects"
-				class="text-indigo-500 hover:text-indigo-400 text-sm font-semibold flex items-center gap-1 transition-colors"
-			>
-				All projects <Icon name="mdi:arrow-right" size="16" />
-			</a>
-		</div>
-		<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-			{
-				featuredProjects.map((project) => (
-					<a
-						href={project.link}
-						class="group border border-indigo-500/15 hover:border-indigo-500/40 rounded-xl p-5 flex flex-col gap-3 transition-all duration-200 hover:bg-indigo-500/5"
-					>
-						{project.cover && (
-							<img
-								src={project.cover}
-								alt={project.name}
-								class={`${project.coverStyle ?? ""} h-36 w-full object-contain rounded-lg`}
-							/>
-						)}
-						<div class="flex items-start justify-between gap-2">
-							<h3 class="font-bold text-lg group-hover:text-indigo-500 transition-colors">
-								{project.name}
-							</h3>
-							<div class="flex items-center gap-2 flex-shrink-0">
-								{project.stars && (
-									<span class="flex items-center gap-1 text-yellow-400 text-sm">
-										<Icon name="mdi:star" size="14" />
-										{project.stars}
-									</span>
-								)}
-								{project.status && (
-									<span
-										class={`px-2 py-0.5 text-xs font-medium rounded-full ${
-											project.status === "Ongoing"
-												? "bg-indigo-500/20 text-indigo-400 border border-indigo-500/30"
-												: project.status === "Complete"
-													? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-													: "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30"
-										}`}
-									>
-										{project.status}
-									</span>
-								)}
-							</div>
-						</div>
-						<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-							{project.desc}
-						</p>
-						{project.tags && project.tags.length > 0 && (
-							<div class="flex flex-wrap gap-1.5 mt-auto pt-1">
-								{project.tags.slice(0, 4).map((tag) => (
-									<div class="small-tag">
-										<Tag text={tag} />
-									</div>
-								))}
-							</div>
-						)}
-					</a>
-				))
-			}
-		</div>
-	</section>
-
-	<hr class="border-indigo-500/10" />
-
-	<!-- Recent Posts -->
-	<section class="py-16">
-		<div class="flex items-center justify-between mb-8">
-			<h2 class="text-2xl font-bold">Recent Posts</h2>
-			<a
-				href="/posts"
-				class="text-indigo-500 hover:text-indigo-400 text-sm font-semibold flex items-center gap-1 transition-colors"
-			>
-				All posts <Icon name="mdi:arrow-right" size="16" />
-			</a>
-		</div>
-		<div class="flex flex-col gap-3">
-			{
-				recentPosts.map((entry) => (
-					<a
-						href={entry.link}
-						class="group flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 border border-indigo-500/15 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-200 hover:bg-indigo-500/5"
-					>
-						<div class="flex-1 min-w-0">
-							<h3 class="font-semibold group-hover:text-indigo-500 transition-colors truncate">
-								{entry.title}
-							</h3>
-							<p class="text-sm text-gray-600 dark:text-gray-400 mt-0.5 line-clamp-1">
-								{entry.desc}
-							</p>
-						</div>
-						<div class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-500 flex-shrink-0">
-							<span>
-								{new Date(entry.published).toLocaleDateString(
-									"en-US",
-									{
-										year: "numeric",
-										month: "short",
-										day: "numeric",
-									},
-								)}
-							</span>
-							<span class="flex items-center gap-1">
-								<Icon
-									class="inline size-3"
-									name="mdi:clock-outline"
-								/>
-								{entry.minutesToRead} min
-							</span>
-						</div>
-					</a>
-				))
-			}
-		</div>
-	</section>
-
-	<div class="pb-8"></div>
 </Layout>
 
 <style>
-	.small-tag :global(span) {
-		padding: 0.2rem 0.4rem;
-		font-size: 0.7rem;
+	.intro {
+		padding: clamp(3rem, 9vw, 8rem) var(--gutter) clamp(4rem, 9vw, 8rem);
 	}
-	.small-tag :global(.icon) {
-		width: 11px;
-		height: 11px;
+	.intro h1 {
+		font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+		letter-spacing: -0.02em;
+		margin-bottom: 1.25rem;
+	}
+	.intro p {
+		font-size: clamp(2.1rem, 5.6vw, 5rem);
+		font-weight: 500;
+		line-height: 1.27;
+		letter-spacing: -0.04em;
+		max-width: 20ch;
+		text-wrap: pretty;
+	}
+	.intro a {
+		text-decoration: none;
+		border-radius: 0.16em;
+		padding: 0 0.14em 0.04em;
+		margin: 0 -0.04em;
+	}
+	.intro a[href="#beat"] {
+		background: #c9f45b;
+		color: #10130f;
+	}
+	.intro a[href="#lde"] {
+		background: #1212dd;
+		color: #fff;
+	}
+	.intro a[href="#lye"] {
+		background: #408aff;
+		color: #06101f;
+	}
+
+	#projects > section {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: 3rem clamp(2rem, 6vw, 6rem);
+		align-items: center;
+	}
+	.words {
+		max-width: 27rem;
+	}
+	.words h2 {
+		font-size: clamp(3.5rem, 8vw, 6.5rem);
+		line-height: 1;
+		margin-bottom: 1.75rem;
+	}
+	.line {
+		font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+		font-weight: 600;
+		letter-spacing: -0.025em;
+		line-height: 1.15;
+		margin-bottom: 0.9rem;
+		text-wrap: balance;
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		margin-top: 2rem;
+	}
+	.go {
+		background: var(--go);
+		color: var(--on);
+		font-weight: 600;
+		text-decoration: none;
+		padding: 0.7rem 1.3rem;
+	}
+	.go:hover {
+		text-decoration: underline;
+	}
+	pre {
+		font: 400 clamp(0.8rem, 1.25vw, 1.02rem) / 1.85 var(--mono);
+		tab-size: 2;
+		overflow-x: auto;
+	}
+
+	/* beat: the staff from its mark, right across, with the app sitting on it. */
+	.beat {
+		--go: #10130f;
+		--on: #c9f45b;
+		background: #c9f45b;
+		color: #10130f;
+	}
+	.beat h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.16em;
+		letter-spacing: -0.05em;
+	}
+	.beat h2 :global(svg) {
+		width: 0.92em;
+		height: 0.92em;
+	}
+	.beat .go {
+		border-radius: 99px;
+	}
+	.staff {
+		position: absolute;
+		z-index: -1;
+		inset: 50% -10% auto;
+		height: 26rem;
+		translate: 0 -50%;
+		rotate: -10deg;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		opacity: 0.1;
+	}
+	.staff i {
+		height: clamp(5px, 0.75vw, 11px);
+		background: #10130f;
+	}
+	.screens {
+		position: relative;
+		align-self: end;
+		margin-right: calc(var(--gutter) * -2.4);
+	}
+	.screens :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 14px;
+		box-shadow: 0 30px 60px -20px #10130f88;
+	}
+	.screens :global(.phone) {
+		position: absolute;
+		width: 21%;
+		left: -7%;
+		bottom: -9%;
+		border-radius: clamp(10px, 1.6vw, 20px);
+		outline: clamp(3px, 0.4vw, 6px) solid #10130f;
+	}
+
+	/* lde: its mark as the whole section, corner bite, moon and all. */
+	.lde {
+		--go: #fff;
+		--on: #0a0acc;
+		--moon: clamp(4.5rem, 12vw, 11rem);
+		color: #fff;
+		min-height: min(46rem, 90vh);
+	}
+	.lde > :global(svg) {
+		position: absolute;
+		z-index: -2;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.moon {
+		position: absolute;
+		z-index: -1;
+		top: calc(var(--moon) * -0.12);
+		right: calc(var(--moon) * 0.35);
+		width: var(--moon);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #0a0acc;
+		box-shadow: 0 0 0 calc(var(--moon) * 0.25) var(--page);
+	}
+	.lde h2 {
+		letter-spacing: -0.05em;
+	}
+	.lde pre {
+		align-self: end;
+		background: #00003bd9;
+		padding: 1.6rem 1.8rem;
+		color: #fff;
+	}
+	.lde pre b {
+		color: #8f94ff;
+		font-weight: 400;
+	}
+	.lde pre i {
+		color: #b9bcff;
+		font-style: normal;
+	}
+
+	/* lye: the ball from its mark, behind the code it is reading. */
+	.lye {
+		--go: #408aff;
+		--on: #06101f;
+	}
+	.lye h2 img {
+		display: block;
+		height: clamp(7.5rem, 15vw, 12rem);
+		width: auto;
+		margin-left: -0.3rem;
+	}
+	.lye h2 .dark,
+	:global(.dark) .lye h2 .light {
+		display: none;
+	}
+	:global(.dark) .lye h2 .dark {
+		display: block;
+	}
+	.lye .go {
+		border-radius: 0.7rem;
+	}
+	.orb {
+		position: absolute;
+		z-index: -1;
+		width: clamp(24rem, 52vw, 50rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #408aff;
+		right: -12vw;
+		top: 50%;
+		translate: 0 -50%;
+	}
+	.orb::after {
+		content: "";
+		position: absolute;
+		width: 16%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: inherit;
+		left: -2%;
+		top: 4%;
+	}
+	.lye pre {
+		background: #10131c;
+		color: #e6e9f2;
+		border-radius: 1rem;
+		padding: 1.8rem 2rem;
+	}
+	.lye pre b {
+		color: #7fb0ff;
+		font-weight: 400;
+	}
+	.lye pre u {
+		color: #9adbc5;
+		text-decoration: none;
+	}
+	.lye pre s {
+		color: #7d8499;
+		text-decoration: none;
+	}
+	.lye pre mark {
+		background: none;
+		color: inherit;
+		text-decoration: underline wavy #ff6b6b;
+		text-underline-offset: 0.3em;
+		text-decoration-skip-ink: none;
+	}
+	.lye pre em {
+		font-style: normal;
+		color: #ff8f8f;
+	}
+
+	.rest {
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
+		gap: 4rem clamp(2rem, 8vw, 8rem);
+		padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+	}
+	.rest h2 {
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		margin-bottom: 1.5rem;
+	}
+	.rest ul {
+		list-style: none;
+		padding: 0;
+	}
+	.rest li {
+		padding: 1rem 0;
+		border-top: 1px solid var(--line);
+	}
+	.rest a {
+		display: block;
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		text-decoration: none;
+	}
+	.rest a:hover {
+		text-decoration: underline;
+	}
+	.rest span {
+		color: var(--soft);
+	}
+
+	@media (max-width: 900px) {
+		#projects > section,
+		.rest {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.screens {
+			margin: 0 calc(var(--gutter) * -3) 1.5rem 9%;
+		}
+		.screens :global(.phone) {
+			width: 24%;
+		}
+		.lde {
+			padding-top: calc(var(--moon) * 1.5);
+		}
+		.orb {
+			top: auto;
+			bottom: -8rem;
+			translate: 0 0;
+		}
+		pre {
+			padding: 1.2rem 1.2rem;
+		}
 	}
 </style>

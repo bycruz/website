@@ -1,38 +1,14 @@
 // @ts-check
-
-import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
-
-import icon from "astro-icon";
-
 import sitemap from "@astrojs/sitemap";
-
-import cloudflare from "@astrojs/cloudflare";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
 	site: "https://bycruz.dev",
-
+	integrations: [sitemap()],
+	// The projects had a page of their own.
+	redirects: { "/projects": "/#projects" },
 	markdown: {
-		shikiConfig: {
-			theme: "dark-plus",
-		},
+		shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
 	},
-
-	vite: {
-		plugins: [tailwindcss()],
-	},
-
-	integrations: [
-		icon({
-			include: {
-				mdi: ["*"],
-				ion: ["*"],
-				"simple-icons": ["*"],
-			},
-		}),
-		sitemap(),
-	],
-
-	adapter: cloudflare(),
 });

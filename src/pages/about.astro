@@ -1,137 +1,48 @@
 ---
+import { email, linkedin } from "../data/info";
 import Layout from "../layouts/Layout.astro";
-import { Icon } from "astro-icon/components";
-import { email, linkedin, x, github } from "../data/info";
 ---
 
-<Layout>
-	<div class="py-12 pb-20 w-full max-w-2xl mx-auto">
-		<h1 class="text-3xl font-bold mb-2">About</h1>
-		<p class="text-gray-600 dark:text-gray-400 mb-10">
-			A bit more about who I am.
+<Layout title="About" desc="Who David Cruz is, and how to hire him.">
+	<div class="page">
+		<h1>I'm David.</h1>
+		<p>
+			I like the low end of the stack: compilers, graphics, tooling, and whatever a program is standing
+			on. Most of what I write is Lua, C and Rust. I care that it's correct, and that it's fast.
 		</p>
-
-		<div class="flex flex-col gap-8">
-			<div>
-				<h2
-					class="text-gray-900 dark:text-gray-100 font-semibold text-xl mb-2"
-				>
-					<span class="waving-hand">👋</span> I'm David
-				</h2>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
-					I write software. I work across the stack but lean towards
-					lower-level stuff: Rust, C, graphics, tooling. I care about
-					correctness and performance.
-				</p>
-			</div>
-
-			<div>
-				<h2
-					class="text-gray-900 dark:text-gray-100 font-semibold text-xl mb-2"
-				>
-					What I Do
-				</h2>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
-					Personal projects and contract work. You can see what I've
-					built on the <a
-						href="/projects"
-						class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-						>projects page</a
-					>. Available for hire.
-				</p>
-			</div>
-
-			<div>
-				<h2
-					class="text-gray-900 dark:text-gray-100 font-semibold text-xl mb-2"
-				>
-					Reaching Out
-				</h2>
-				<p class="leading-relaxed text-gray-700 dark:text-gray-300">
-					Email is best: <a
-						href={`mailto:${email}`}
-						class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-						>{email}</a
-					>. Also on <a
-						href={x}
-						class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-						>𝕏</a
-					>, <a
-						href={linkedin}
-						class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-						>LinkedIn</a
-					>, and <a
-						href={github}
-						class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-						>GitHub</a
-					>.
-				</p>
-			</div>
-
-			<hr class="border-black/10 dark:border-white/10" />
-
-			<div class="grid sm:grid-cols-2 gap-6">
-				<div>
-					<h2
-						class="text-gray-900 dark:text-gray-100 font-semibold text-xl mb-2"
-					>
-						What's the icon?
-					</h2>
-					<p
-						class="leading-relaxed text-gray-700 dark:text-gray-300 text-sm"
-					>
-						A moon. I like <a
-							href="https://www.lua.org"
-							class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-							>Lua</a
-						> and it makes for a simple icon.
-					</p>
-				</div>
-				<div>
-					<h2
-						class="text-gray-900 dark:text-gray-100 font-semibold text-xl mb-2"
-					>
-						What's "Oncelock"?
-					</h2>
-					<p
-						class="leading-relaxed text-gray-700 dark:text-gray-300 text-sm"
-					>
-						A <a
-							href="https://doc.rust-lang.org/std/sync/struct.OnceLock.html"
-							class="text-gray-800 dark:text-gray-200 underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors"
-							>synchronization primitive</a
-						> from Rust.
-					</p>
-				</div>
-			</div>
-		</div>
+		<p>
+			I also do contract work, and I'm available for hire. The best way to reach me is
+			<a href={`mailto:${email}`}>{email}</a>. There's a <a href="/David_Cruz_Resume.pdf">resume</a> and
+			a <a href={linkedin}>LinkedIn</a> too.
+		</p>
+		<dl>
+			<dt>What's the icon?</dt>
+			<dd>A moon. <a href="https://www.lua.org">Lua</a> is Portuguese for it.</dd>
+			<dt>What's Oncelock?</dt>
+			<dd>
+				A name I go by, after
+				<a href="https://doc.rust-lang.org/std/sync/struct.OnceLock.html">a synchronization primitive</a>
+				in Rust.
+			</dd>
+		</dl>
 	</div>
 </Layout>
 
 <style>
-	@keyframes wave {
-		0%,
-		60%,
-		100% {
-			transform: rotate(0deg);
-		}
-		10%,
-		30% {
-			transform: rotate(14deg);
-		}
-		20% {
-			transform: rotate(-8deg);
-		}
-		40% {
-			transform: rotate(-4deg);
-		}
-		50% {
-			transform: rotate(10deg);
-		}
+	p {
+		margin-top: 1.5rem;
+		font-size: 1.25rem;
 	}
-	.waving-hand {
-		animation: wave 2s ease-in-out;
-		transform-origin: 70% 70%;
-		display: inline-block;
+	dl {
+		margin-top: 3.5rem;
+	}
+	dt {
+		font-weight: 600;
+		padding-top: 1rem;
+		border-top: 1px solid var(--line);
+	}
+	dd {
+		margin: 0.25rem 0 1.5rem;
+		color: var(--soft);
 	}
 </style>

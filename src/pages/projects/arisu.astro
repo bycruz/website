@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import windows from "../../assets/arisu/windows.png";
+import Film from "../../components/Film.astro";
+import Part from "../../components/Part.astro";
+import Project from "../../layouts/Project.astro";
+---
+
+<Project
+	name="Arisu"
+	line="A paint program written from scratch, down to the window it runs in."
+	desc="Arisu is a paint program written from scratch in LuaJIT, with brush strokes in compute shaders."
+	tone="#b9b9e3"
+	ink="#17172b"
+	links={[
+		{ label: "Source", href: "https://github.com/bycruz/arisu" },
+		{ label: "How I wrote it", href: "/posts/arisu" },
+	]}
+	next={{ name: "tracer", href: "/projects/tracer" }}
+>
+	<Film slot="hero" name="arisu" label="Drawing shapes in Arisu and filling them in with the brush" width={1440} height={810} />
+
+	<Part title="What it is">
+		<p>
+			Think MS Paint: a brush, a pencil, an eraser, shapes, a selection box, a color picker. I made it
+			for a graduate graphics class at Cal Poly in the fall of 2025.
+		</p>
+		<Image src={windows} alt="Arisu on Windows 11" widths={[640, 1100]} sizes="(max-width: 800px) 90vw, 60vw" />
+	</Part>
+
+	<Part title="From scratch">
+		<p>
+			The rule was no dependencies. Arisu opens its own window on X11 and Win32, decodes its own
+			icons, lays out its own buttons and draws its own text. All of that is LuaJIT calling the
+			operating system directly.
+		</p>
+		<p>
+			The canvas lives on the graphics card and every stroke is a compute shader, an idea from
+			<a href="https://doi.org/10.1145/3641519.3657418">Ciallo</a>, a paper on drawing vector brush
+			strokes on the GPU.
+		</p>
+	</Part>
+
+	<Part title="What came of it">
+		<p>
+			Getting Arisu onto someone else's computer is why I made <a href="/projects/lde">lde</a>.
+			The window and drawing code grew up into packages of their own too:
+			<a href="https://github.com/bycruz/winit">winit</a> and
+			<a href="https://github.com/bycruz/hood">hood</a>, which <a href="/projects/beat">beat</a> now
+			runs on.
+		</p>
+	</Part>
+</Project>
+
+<style>
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

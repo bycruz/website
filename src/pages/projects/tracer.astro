@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import dragon from "../../assets/tracer/dragon.png";
+import spheres from "../../assets/tracer/spheres.png";
+import Part from "../../components/Part.astro";
+import Project from "../../layouts/Project.astro";
+---
+
+<Project
+	name="tracer"
+	line="A path tracer that runs on the graphics card."
+	desc="tracer is a path tracer in Rust and WGPU that runs on the graphics card."
+	tone="#17181d"
+	ink="#f4f1ea"
+	links={[{ label: "Source", href: "https://github.com/bycruz/tracer" }]}
+	next={{ name: "beat", href: "/projects/beat" }}
+>
+	<Image slot="hero" src={spheres} alt="A thousand mirrored and colored spheres, each one reflecting the others" widths={[800, 1400, 2000]} sizes="(max-width: 1300px) 95vw, 80rem" loading="eager" style="display:block;width:100%;height:auto" />
+
+	<Part title="What it is">
+		<p>
+			A path tracer follows light around a scene, one ray at a time, bouncing it off whatever it hits.
+			It's slow and it looks right. This one does that work on the graphics card, in Rust and WGPU.
+		</p>
+		<p>The picture above is a thousand reflective spheres in a 10 by 10 by 10 grid.</p>
+	</Part>
+
+	<Part title="Mirrors and a dragon">
+		<Image src={dragon} alt="A box with a red wall and a green wall, holding a mirrored ball and a golden dragon" widths={[640, 1100]} sizes="(max-width: 800px) 90vw, 60vw" />
+		<p>
+			The classic test scene, with 3 bounces of light and 8 samples for every pixel. The dragon is a
+			mesh, and the tracer finds the triangle a ray hits by walking a tree of boxes instead of
+			testing every one.
+		</p>
+	</Part>
+</Project>
+
+<style>
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

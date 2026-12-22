@@ -10,6 +10,7 @@ export type MdPostProps = {
 	frontmatter: MdPostFrontMatter;
 	rawContent: () => Promise<string>;
 	compiledContent: () => Promise<string>;
+	headings: { depth: number; slug: string; text: string }[];
 };
 
 export function calculatePostMinutesToRead(mdContent: string) {

@@ -1,0 +1,77 @@
+---
+import Film from "../../components/Film.astro";
+import Part from "../../components/Part.astro";
+import Project from "../../layouts/Project.astro";
+
+const commands = [
+	["lde new", "Start a project."],
+	["lde add", "Add a package, from the registry, LuaRocks, a git repository or a folder."],
+	["lde run", "Run it. Anything missing is installed first."],
+	["lde test", "Run the tests."],
+	["lde compile", "Turn it into one executable."],
+	["lde bloat", "Show what that executable is made of, by package and by file."],
+	["ldx", "Run someone else's project straight from its repository."],
+];
+---
+
+<Project
+	name="lde"
+	line="Packages, a runtime, tests and a compiler for Lua, in one tool."
+	desc="lde is a package manager, runtime, test runner and compiler for Lua, in one tool."
+	tone="#1212dd"
+	ink="#ffffff"
+	links={[
+		{ label: "lde.sh", href: "https://lde.sh" },
+		{ label: "Source", href: "https://github.com/lde-org/lde" },
+	]}
+	next={{ name: "lye", href: "/projects/lye" }}
+>
+	<Film slot="hero" name="lde" label="A terminal: lde new, lde run, then lde compile makes a 652K program that prints Hello, world!" width={1440} height={720} />
+
+	<Part title="Where it came from">
+		<p>
+			lde started with <a href="/projects/arisu">Arisu</a>, my paint program. To try Arisu you had to
+			install LuaJIT, clone the repository and run a script by hand. I wanted to send people one file.
+		</p>
+		<p>
+			So I made something that puts LuaJIT and your code in the same executable. It needed to know what
+			the code depends on, so it became a package manager. Then it needed tests.
+		</p>
+	</Part>
+
+	<Part title="What it does">
+		<table>
+			<tbody>
+				{commands.map(([command, does]) => (
+					<tr>
+						<th>
+							<code>{command}</code>
+						</th>
+						<td>{does}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+		<p>
+			Every project keeps its own packages, with their versions locked, so two projects on one computer
+			never fight over them.
+		</p>
+	</Part>
+
+	<Part title="One small file">
+		<p>
+			The hello world in the video compiles to 652K, and that includes LuaJIT. Whoever you send it to
+			doesn't need Lua, or lde. <a href="/projects/beat">beat</a>, a whole music player, comes out at
+			4.1 MB.
+		</p>
+	</Part>
+
+	<Part title="Try it">
+		<pre><i># Linux and macOS</i>
+curl -fsSL https://lde.sh/install | sh
+
+<i># Windows</i>
+irm https://lde.sh/install.ps1 | iex</pre>
+		<p>It runs on x86-64 and ARM64. <a href="https://lde.sh/docs/general/getting-started/introduction">The docs</a> start from nothing.</p>
+	</Part>
+</Project>

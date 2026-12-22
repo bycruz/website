@@ -63,3 +63,75 @@ h3 {
 .page h1 {
 	font-size: clamp(2.4rem, 6vw, 3.6rem);
 }
+
+/* What it is on the left, and what there is to say about it on the right. */
+.part {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	gap: 1.25rem clamp(2rem, 6vw, 6rem);
+	padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+	border-top: 1px solid var(--line);
+}
+.part > h2 {
+	font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+}
+.part > div > :is(p, ul, dl) {
+	max-width: 40rem;
+}
+.part > div > * + * {
+	margin-top: 1.25rem;
+}
+.part p {
+	font-size: 1.2rem;
+}
+.part pre {
+	font: 400 0.95rem / 1.8 var(--mono);
+	tab-size: 2;
+	padding: 1.5rem 1.7rem;
+	overflow-x: auto;
+	background: #10131c;
+	color: #e6e9f2;
+}
+.part pre b {
+	color: #7fb0ff;
+	font-weight: 400;
+}
+.part pre em {
+	color: #ff8f8f;
+	font-style: normal;
+}
+.part pre i {
+	color: #8b93a8;
+	font-style: normal;
+}
+.part table {
+	width: 100%;
+	max-width: 46rem;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+.part :is(th, td) {
+	text-align: left;
+	font-weight: 400;
+	padding: 0.7rem 1rem 0.7rem 0;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+.part tbody th {
+	color: var(--soft);
+}
+.part th:has(code),
+.part td + td {
+	white-space: nowrap;
+}
+.part thead th {
+	font-weight: 600;
+}
+.part code {
+	font: 0.9em var(--mono);
+}
+@media (max-width: 800px) {
+	.part {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

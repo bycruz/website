@@ -5,8 +5,9 @@ import Comments from "../components/Comments.astro";
 import { calculatePostMinutesToRead, type MdPostProps } from "../data/posts";
 import Layout from "./Layout.astro";
 
-const { frontmatter, rawContent } = Astro.props as MdPostProps;
+const { frontmatter, rawContent, headings } = Astro.props as MdPostProps;
 const minutesToRead = calculatePostMinutesToRead(await rawContent());
+const sections = headings.filter((heading) => heading.depth === 2 && heading.slug !== "footnote-label");
 const published = new Date(frontmatter.published).toLocaleDateString("en-US", {
 	year: "numeric",
 	month: "long",
@@ -16,17 +17,75 @@ const published = new Date(frontmatter.published).toLocaleDateString("en-US", {
 ---
 
 <Layout title={frontmatter.title} desc={frontmatter.desc}>
-	<article class="page">
-		<h1>{frontmatter.title}</h1>
-		<p class="when">{published}, {minutesToRead} minutes</p>
-		<div class="post"><slot /></div>
-		<Comments />
+	<article>
+		<header>
+			<h1>{frontmatter.title}</h1>
+			<p>{frontmatter.desc}</p>
+		</header>
+		<div class="body">
+			<aside>
+				<p>{published}<br />{minutesToRead} minutes</p>
+				<nav aria-label="In this post">
+					{sections.map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}
+				</nav>
+			</aside>
+			<div class="post"><slot /><Comments /></div>
+		</div>
 	</article>
 </Layout>
 
 <style>
-	.when {
+	header {
+		padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+	}
+	h1 {
+		font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+		letter-spacing: -0.05em;
+		line-height: 0.95;
+		max-width: 15ch;
+		margin-bottom: 1.5rem;
+	}
+	header p {
+		font-size: clamp(1.25rem, 2vw, 1.7rem);
 		color: var(--soft);
-		margin: 1rem 0 2.5rem;
+		max-width: 34ch;
+		line-height: 1.35;
+	}
+	.body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 0.35fr);
+		gap: 2rem clamp(2rem, 5vw, 5rem);
+		padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 6rem;
+		border-top: 1px solid var(--line);
+	}
+	aside {
+		align-self: start;
+		position: sticky;
+		top: 2rem;
+		font-size: 1rem;
+		color: var(--soft);
+	}
+	nav {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: 1.75rem;
+	}
+	nav a {
+		text-decoration: none;
+		color: var(--ink);
+	}
+	nav a:hover {
+		text-decoration: underline;
+	}
+	@media (max-width: 900px) {
+		.body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		aside {
+			position: static;
+		}
+		nav {
+			display: none;
+		}
 	}
 </style>

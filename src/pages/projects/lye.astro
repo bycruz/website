@@ -1,0 +1,84 @@
+---
+import Film from "../../components/Film.astro";
+import Part from "../../components/Part.astro";
+import Project from "../../layouts/Project.astro";
+---
+
+<Project
+	name="lye"
+	line="A type checker and language server for LuaJIT."
+	desc="lye is a type checker and language server for LuaJIT that finds bugs as you type."
+	tone="#408aff"
+	ink="#06101f"
+	links={[
+		{ label: "Get lye", href: "https://github.com/lye-org/lye#install" },
+		{ label: "For VS Code", href: "https://marketplace.visualstudio.com/items?itemName=lde-org.lye" },
+	]}
+	next={{ name: "Arisu", href: "/projects/arisu" }}
+>
+	<Film slot="hero" name="lye" label="lye in Neovim: a value that may be nil is underlined as it's typed, and clears once it's checked for" width={1440} height={860} />
+
+	<Part title="What it is">
+		<p>
+			Lua will run anything. A misspelled field is <code>nil</code>, and you find out when someone
+			opens the page that uses it. lye reads the code while you write it and tells you then.
+		</p>
+		<p>
+			It runs in VS Code, Neovim and Zed, and as <code>lye check</code> in a terminal or CI, where a
+			problem fails the build.
+		</p>
+	</Part>
+
+	<Part title="What it catches">
+		<ul>
+			<li>Values that can be <code>nil</code> where you need one. Check for it and the error goes away.</li>
+			<li>Fields, methods and globals that don't exist.</li>
+			<li>Wrong types in arguments, returns and assignments.</li>
+			<li>Unused variables, and code that can never run.</li>
+		</ul>
+		<p>
+			Types come from the code itself: what you assign, what you return, what you check. You can
+			write annotations where that isn't enough.
+		</p>
+	</Part>
+
+	<Part title="It reads C">
+		<p>
+			LuaJIT calls C from a declaration in a string, which other tools mostly skip over. lye reads the
+			string. A struct in it has the fields C gave it, and no others.
+		</p>
+		<pre>ffi.cdef[[ typedef struct &#123; double x, y; &#125; Vec; ]]
+
+<b>local</b> v = ffi.new("Vec")   <i>-- v: Vec</i>
+v.z = 1
+<em>^^^ no field `z` on `Vec`</em></pre>
+	</Part>
+
+	<Part title="It keeps up">
+		<p>How long an error takes to show after a key is pressed, in a 58-line file on an Intel i7-9700F.</p>
+		<table>
+			<thead><tr><th></th><th>lye</th><th>LuaLS</th><th>EmmyLua</th></tr></thead>
+			<tbody>
+				<tr><th>Key to error</th><td>12 ms</td><td>201 ms</td><td>504 ms</td></tr>
+				<tr><th>Memory</th><td>24 MiB</td><td>45 MiB</td><td>69 MiB</td></tr>
+			</tbody>
+		</table>
+		<p>
+			The <a href="https://github.com/lye-org/lye#speed">full comparison</a> has a longer file too,
+			and what lye doesn't win.
+		</p>
+	</Part>
+</Project>
+
+<style>
+	:global(.hero .film) {
+		border-radius: 1rem;
+	}
+	ul {
+		padding-left: 1.2rem;
+		font-size: 1.2rem;
+	}
+	li + li {
+		margin-top: 0.5rem;
+	}
+</style>

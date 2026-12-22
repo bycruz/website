@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import home from "../../assets/beat/1-home.png";
+import playing from "../../assets/beat/2-now-playing.png";
+import album from "../../assets/beat/3-album.png";
+import light from "../../assets/beat/8-now-playing-light.png";
+import themes from "../../assets/beat/themes.png";
+import Film from "../../components/Film.astro";
+import Part from "../../components/Part.astro";
+import Project from "../../layouts/Project.astro";
+---
+
+<Project
+	name="beat"
+	line="A music player for the files on your disk."
+	desc="beat is a small, fast music player for the files on your disk, on Linux, macOS, Windows and Android."
+	tone="#c9f45b"
+	ink="#10130f"
+	links={[
+		{ label: "Get beat", href: "https://beat.bycruz.dev" },
+		{ label: "Source", href: "https://github.com/beat-player/beat" },
+	]}
+	next={{ name: "lde", href: "/projects/lde" }}
+>
+	<Film slot="hero" name="beat" label="beat playing an album: the home screen, the album, the player, and the light theme" width={1440} height={900} />
+
+	<Part title="What it is">
+		<p>
+			Point beat at a folder and it plays what's in there. It has no account, no store and no ads, and
+			nothing about what you play leaves your computer unless you connect Last.fm.
+		</p>
+		<p>
+			You can tag and rate tracks, and build playlists from both. A five-band equalizer takes AutoEq
+			profiles, so it can be set for the headphones you have.
+		</p>
+	</Part>
+
+	<Part title="It looks how you want">
+		<p>
+			The accent can be any color, or come from the cover that's playing. Corners can be square or
+			round. A theme is one small file, and beat redraws when you save it.
+		</p>
+		<Image src={themes} alt="beat's themes page: three that come with it and three more, each drawn as a small picture of the app" widths={[640, 1100]} sizes="(max-width: 800px) 90vw, 60vw" />
+	</Part>
+
+	<Part title="Small on purpose">
+		<p>
+			Most desktop players are a web page with a browser packed around it. beat draws its own window on
+			the graphics card. These are from 4,096 tracks on a network drive, on an Intel i7-9700F.
+		</p>
+		<table>
+			<tbody>
+				<tr><th>The whole program</th><td>4.1 MB</td></tr>
+				<tr><th>Memory with that library open</th><td>166 MB</td></tr>
+				<tr><th>First scan</th><td>18 seconds</td></tr>
+				<tr><th>Scan after that</th><td>0.3 seconds</td></tr>
+			</tbody>
+		</table>
+	</Part>
+
+	<Part title="On a phone too">
+		<p>The Android version is the same program with bottom tabs, and controls on the lock screen.</p>
+		<div class="phones">
+			{[home, playing, album, light].map((screen) => <Image src={screen} alt="" widths={[240, 420]} sizes="(max-width: 800px) 45vw, 15vw" />)}
+		</div>
+	</Part>
+
+	<Part title="How it's made">
+		<p>
+			beat is LuaJIT all the way through. The interface is <a href="https://github.com/bycruz/wonderland">wonderland</a>, my UI library, which draws with
+			<a href="https://github.com/bycruz/hood">hood</a>, my graphics library, on Vulkan. <a href="/projects/lde">lde</a> compiles all of it into one executable, and
+			<a href="/projects/lye">lye</a> checks the types.
+		</p>
+		<p>Plugins are Lua files. Add one from a link, or drop it in a folder.</p>
+	</Part>
+</Project>
+
+<style>
+	:global(.hero .film) {
+		border-radius: clamp(8px, 1.2vw, 16px);
+		box-shadow: 0 40px 80px -30px #10130f99;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
+	}
+	.phones {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: clamp(0.75rem, 1.5vw, 1.5rem);
+	}
+	@media (max-width: 800px) {
+		.phones {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

@@ -9,45 +9,67 @@ const date = (value: string) =>
 ---
 
 <Layout title="Posts" desc="Posts by David Cruz.">
-	<div class="page">
-		<h1>Posts</h1>
-		{
-			posts.map((post) => (
-				<a href={post.link}>
-					{post.preview && <img src={post.preview} alt="" loading="lazy" />}
+	<h1>Posts</h1>
+	{
+		posts.map((post) => (
+			<a class="post" href={post.link}>
+				<div>
 					<h2>{post.title}</h2>
 					<p>{post.desc}</p>
 					<small>
 						{date(post.published)}, {post.minutesToRead} minutes
 					</small>
-				</a>
-			))
-		}
-	</div>
+				</div>
+				{post.preview && <img src={post.preview} alt="" />}
+			</a>
+		))
+	}
 </Layout>
 
 <style>
-	a {
-		display: block;
-		margin-top: 3rem;
+	h1 {
+		font-size: clamp(3.5rem, 11vw, 10rem);
+		letter-spacing: -0.055em;
+		line-height: 0.9;
+		padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+	}
+	.post {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: 1.75rem clamp(2rem, 6vw, 6rem);
+		align-items: center;
+		padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+		border-top: 1px solid var(--line);
 		text-decoration: none;
 	}
-	a:hover h2 {
+	.post:hover h2 {
 		text-decoration: underline;
-		text-decoration-thickness: 0.06em;
+		text-decoration-thickness: 0.05em;
+		text-underline-offset: 0.12em;
+	}
+	h2 {
+		font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+		margin-bottom: 1rem;
+	}
+	p {
+		font-size: 1.2rem;
+		margin-bottom: 1rem;
+	}
+	small {
+		color: var(--soft);
+		font-size: 1rem;
 	}
 	img {
 		display: block;
 		width: 100%;
 		height: auto;
-		margin-bottom: 1.25rem;
 	}
-	h2 {
-		font-size: 1.75rem;
-		margin-bottom: 0.5rem;
-	}
-	small {
-		color: var(--soft);
-		font-size: 0.95rem;
+	@media (max-width: 800px) {
+		.post {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		img {
+			order: -1;
+		}
 	}
 </style>

@@ -4,20 +4,19 @@ import desktop from "../assets/beat-desktop.png";
 import phone from "../assets/beat-phone.png";
 import BeatMark from "../components/BeatMark.astro";
 import LdeStone from "../components/LdeStone.astro";
-import { earlier } from "../data/earlier";
-import { getAllPosts } from "../data/posts";
+import spheres from "../assets/tracer/spheres.png";
+import Film from "../components/Film.astro";
+import { others } from "../data/others";
 import Layout from "../layouts/Layout.astro";
-
-const posts = await getAllPosts();
-posts.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime());
 ---
 
 <Layout>
 	<section class="intro">
 		<h1>David Cruz</h1>
 		<p>
-			I made <a href="#beat">beat</a>, a music player. It's written in Lua, so I made
-			<a href="#lde">lde</a> to build it and <a href="#lye">lye</a> to check it.
+			I wrote <a href="#arisu">Arisu</a>, a paint program, in Lua. That turned into
+			<a href="#lde">lde</a>, to build it. Now there's <a href="#lye">lye</a> to check the code, and
+			<a href="#beat">beat</a>, a music player.
 		</p>
 	</section>
 
@@ -33,7 +32,7 @@ posts.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).get
 				</p>
 				<div class="links">
 					<a class="go" href="https://beat.bycruz.dev">Get beat</a>
-					<a href="https://github.com/beat-player/beat">Source</a>
+					<a href="/projects/beat">More about beat</a>
 				</div>
 			</div>
 			<div class="screens">
@@ -54,7 +53,7 @@ posts.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).get
 				</p>
 				<div class="links">
 					<a class="go" href="https://lde.sh">lde.sh</a>
-					<a href="https://github.com/lde-org/lde">Source</a>
+					<a href="/projects/lde">More about lde</a>
 				</div>
 			</div>
 			<pre aria-label="Compiling a program with lde"><b>$</b> lde new hello && cd hello
@@ -78,15 +77,15 @@ posts.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).get
 					your C declarations too.
 				</p>
 				<div class="links">
-					<a class="go" href="https://github.com/lde-org/lye">Get lye</a>
-					<a href="https://marketplace.visualstudio.com/items?itemName=lde-org.lye">For VS Code</a>
+					<a class="go" href="https://github.com/lye-org/lye#install">Get lye</a>
+					<a href="/projects/lye">More about lye</a>
 				</div>
 			</div>
 			<pre aria-label="Two errors lye finds"><s>---@field</s> age <u>integer?</u>
 
 <b>local function</b> describe(user)
-	<b>return</b> user.name .. " is " .. <mark>user.age</mark>
-<em>`user.age` is possibly nil</em>
+	<b>return</b> "Age " .. <mark>user.age</mark>
+	                 <em>`user.age` is possibly nil</em>
 <b>end</b>
 
 ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
@@ -97,33 +96,33 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 		</section>
 	</div>
 
+	<section class="more">
+		<h2>Also</h2>
+		<div id="arisu">
+			<Film name="arisu" label="Drawing shapes in Arisu and filling them in with the brush" width={1440} height={810} />
+			<a href="/projects/arisu">
+				<h3>Arisu</h3>
+				<p>A paint program from scratch in LuaJIT, down to its own window. lde started here.</p>
+			</a>
+		</div>
+		<a href="/projects/tracer">
+			<Image src={spheres} alt="A thousand mirrored spheres reflecting each other" widths={[500, 900]} sizes="(max-width: 900px) 92vw, 40vw" />
+			<h3>tracer</h3>
+			<p>A path tracer in Rust that runs on the graphics card.</p>
+		</a>
+	</section>
+
 	<section class="rest">
-		<div>
-			<h2>Before these</h2>
-			<ul>
-				{
-					earlier.map((project) => (
-						<li>
-							<a href={project.link}>{project.name}</a>
-							<span>{project.desc}</span>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-		<div>
-			<h2>Posts</h2>
-			<ul>
-				{
-					posts.slice(0, 4).map((post) => (
-						<li>
-							<a href={post.link}>{post.title}</a>
-							<span>{post.desc}</span>
-						</li>
-					))
-				}
-			</ul>
-		</div>
+		<ul>
+			{
+				others.map((project) => (
+					<li>
+						<a href={project.link}>{project.name}</a>
+						<span>{project.desc}</span>
+					</li>
+				))
+			}
+		</ul>
 	</section>
 </Layout>
 
@@ -137,11 +136,11 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 		margin-bottom: 1.25rem;
 	}
 	.intro p {
-		font-size: clamp(2.1rem, 5.6vw, 5rem);
+		font-size: clamp(1.95rem, 4.7vw, 4.3rem);
 		font-weight: 500;
 		line-height: 1.27;
 		letter-spacing: -0.04em;
-		max-width: 20ch;
+		max-width: 25ch;
 		text-wrap: pretty;
 	}
 	.intro a {
@@ -149,6 +148,10 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 		border-radius: 0.16em;
 		padding: 0 0.14em 0.04em;
 		margin: 0 -0.04em;
+	}
+	.intro a[href="#arisu"] {
+		background: #b9b9e3;
+		color: #17172b;
 	}
 	.intro a[href="#beat"] {
 		background: #c9f45b;
@@ -385,41 +388,66 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 		color: #ff8f8f;
 	}
 
-	.rest {
+	.more {
 		display: grid;
-		grid-template-columns: 1.15fr 1fr;
-		gap: 4rem clamp(2rem, 8vw, 8rem);
-		padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+		grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+		gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+		align-items: start;
+		padding: clamp(4rem, 8vw, 7rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
 	}
-	.rest h2 {
-		font-size: clamp(1.6rem, 3vw, 2.2rem);
-		margin-bottom: 1.5rem;
+	.more h2 {
+		grid-column: 1 / -1;
+		font-size: clamp(2.4rem, 5vw, 4rem);
+		letter-spacing: -0.045em;
+	}
+	.more a {
+		text-decoration: none;
+	}
+	.more a:hover h3 {
+		text-decoration: underline;
+	}
+	.more :global(:is(video, img)) {
+		display: block;
+		width: 100%;
+		height: clamp(15rem, 34vw, 30rem);
+		object-fit: cover;
+	}
+	.more :global(video) {
+		object-position: left top;
+	}
+	.more h3 {
+		font-size: 1.6rem;
+		margin: 1.25rem 0 0.4rem;
+	}
+	.more p,
+	.rest span {
+		color: var(--soft);
+	}
+	.rest {
+		padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
 	}
 	.rest ul {
 		list-style: none;
 		padding: 0;
 	}
 	.rest li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+		gap: 0.2rem 2rem;
 		padding: 1rem 0;
 		border-top: 1px solid var(--line);
 	}
 	.rest a {
-		display: block;
-		font-size: 1.25rem;
 		font-weight: 600;
-		letter-spacing: -0.015em;
 		text-decoration: none;
 	}
 	.rest a:hover {
 		text-decoration: underline;
 	}
-	.rest span {
-		color: var(--soft);
-	}
 
 	@media (max-width: 900px) {
 		#projects > section,
-		.rest {
+		.more {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.screens {
@@ -436,8 +464,12 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 			bottom: -8rem;
 			translate: 0 0;
 		}
-		pre {
-			padding: 1.2rem 1.2rem;
+		#projects pre {
+			font-size: min(2.85vw, 0.95rem);
+			padding: 1.2rem 1.1rem;
+		}
+		.rest li {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

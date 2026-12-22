@@ -14,29 +14,53 @@ import Layout from "../layouts/Layout.astro";
 	<section class="intro">
 		<h1>David Cruz</h1>
 		<p>
-			I make small, fast software. <a href="#beat">beat</a> plays your music, <a href="#lde">lde</a>
+			I make small, fast software. <a href="#beat">beat</a> plays your
+			music, <a href="#lde">lde</a>
 			runs your Lua, and <a href="#lye">lye</a> finds its bugs.
 		</p>
 	</section>
 
 	<div id="projects">
 		<section class="beat" id="beat">
-			<div class="staff" aria-hidden="true"><i></i><i></i><i></i></div>
+			<div class="staff" aria-hidden="true">
+				<i></i>
+				<i></i>
+				<i></i>
+			</div>
 			<div class="words">
-				<h2><BeatMark />beat</h2>
+				<h2>
+					<BeatMark />
+					beat
+				</h2>
 				<p class="line">Play the music you own.</p>
 				<p>
-					A small, fast player for the files on your disk. Linux, macOS, Windows and Android, in one
-					executable with no browser inside.
+					A small, fast player for the files on your disk. Linux,
+					macOS, Windows and Android, in one executable with no
+					browser inside.
 				</p>
 				<div class="links">
-					<a class="go" href="https://beat.bycruz.dev">Get beat</a>
+					<a class="go" href="https://beat.rocks">
+						Get beat
+					</a>
 					<a href="/projects/beat">More about beat</a>
 				</div>
 			</div>
 			<div class="screens">
-				<Image src={desktop} alt="beat's home screen: a wall of album covers, dark with a lime accent" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 120vw, 70vw" loading="eager" />
-				<Image class="phone" src={phone} alt="The same screen on a phone" widths={[240, 420]} sizes="220px" loading="eager" />
+				<Image
+					src={desktop}
+					alt="beat's home screen: a wall of album covers, dark with a lime accent"
+					widths={[640, 1100, 1600]}
+					sizes="(max-width: 900px) 120vw, 70vw"
+					loading="eager"
+				/>
+				<Image
+					class="phone"
+					src={phone}
+					alt="The same screen on a phone"
+					widths={[240, 420]}
+					sizes="220px"
+					loading="eager"
+				/>
 			</div>
 		</section>
 
@@ -47,11 +71,13 @@ import Layout from "../layouts/Layout.astro";
 				<h2>lde</h2>
 				<p class="line">Everything Lua needs, in one tool.</p>
 				<p>
-					Packages, a LuaJIT runtime, a test runner, and a compiler that turns a program into one file
-					you can send to someone.
+					Packages, a LuaJIT runtime, a test runner, and a compiler
+					that turns a program into one file you can send to someone.
 				</p>
 				<div class="links">
-					<a class="go" href="https://lde.sh">lde.sh</a>
+					<a class="go" href="https://lde.sh">
+						lde.sh
+					</a>
 					<a href="/projects/lde">More about lde</a>
 				</div>
 			</div>
@@ -67,16 +93,30 @@ import Layout from "../layouts/Layout.astro";
 			<div class="orb" aria-hidden="true"></div>
 			<div class="words">
 				<h2>
-					<img class="light" src="/lye-light.svg" alt="lye" width="350" height="270" />
-					<img class="dark" src="/lye-dark.svg" alt="lye" width="350" height="270" />
+					<img
+						class="light"
+						src="/lye-light.svg"
+						alt="lye"
+						width="350"
+						height="270"
+					/>
+					<img
+						class="dark"
+						src="/lye-dark.svg"
+						alt="lye"
+						width="350"
+						height="270"
+					/>
 				</h2>
 				<p class="line">Finds the bug before you run it.</p>
 				<p>
-					A type checker and language server for LuaJIT. It works types out from your code, and reads
-					your C declarations too.
+					A type checker and language server for LuaJIT. It works
+					types out from your code, and reads your C declarations too.
 				</p>
 				<div class="links">
-					<a class="go" href="https://github.com/lye-org/lye#install">Get lye</a>
+					<a class="go" href="https://github.com/lye-org/lye#install">
+						Get lye
+					</a>
 					<a href="/projects/lye">More about lye</a>
 				</div>
 			</div>
@@ -98,14 +138,27 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 	<section class="more">
 		<h2>Also</h2>
 		<div>
-			<Image src={painting} alt="A moonlit bay with pines, painted in Arisu" widths={[700, 1200, 1800]} sizes="(max-width: 900px) 92vw, 58vw" />
+			<Image
+				src={painting}
+				alt="A moonlit bay with pines, painted in Arisu"
+				widths={[700, 1200, 1800]}
+				sizes="(max-width: 900px) 92vw, 58vw"
+			/>
 			<a href="/projects/arisu">
 				<h3>Arisu</h3>
-				<p>A paint program from scratch in LuaJIT, down to its own window. lde started here.</p>
+				<p>
+					A paint program from scratch in LuaJIT, down to its own
+					window. lde started here.
+				</p>
 			</a>
 		</div>
 		<a href="/projects/tracer">
-			<Image src={spheres} alt="A thousand mirrored spheres reflecting each other" widths={[500, 900]} sizes="(max-width: 900px) 92vw, 40vw" />
+			<Image
+				src={spheres}
+				alt="A thousand mirrored spheres reflecting each other"
+				widths={[500, 900]}
+				sizes="(max-width: 900px) 92vw, 40vw"
+			/>
 			<h3>tracer</h3>
 			<p>A path tracer in Rust that runs on the graphics card.</p>
 		</a>
@@ -113,14 +166,12 @@ ffi.cdef[[ <u>typedef struct</u> &#123; <u>double</u> x, y; &#125; Vec; ]]
 
 	<section class="rest">
 		<ul>
-			{
-				others.map((project) => (
-					<li>
-						<a href={project.link}>{project.name}</a>
-						<span>{project.desc}</span>
-					</li>
-				))
-			}
+			{others.map((project) => (
+				<li>
+					<a href={project.link}>{project.name}</a>
+					<span>{project.desc}</span>
+				</li>
+			))}
 		</ul>
 	</section>
 </Layout>
